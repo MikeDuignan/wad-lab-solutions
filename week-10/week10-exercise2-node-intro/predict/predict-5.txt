@@ -1,0 +1,20 @@
+Puzzle 5: package.json
+A folder called seaview-server holds one file, stock.js. Someone opens a terminal in it and runs:
+
+  npm init -y
+
+A. Which values does npm write for name, version, main and type?
+
+The project is then changed so that its package.json reads:
+
+{
+  "name": "seaview-server",
+  "version": "1.0.0",
+  "main": "stock.js",
+  "type": "module"
+}
+
+B. Which of these two lines can run in a file of this project, and which stops with an error? What is the name and message of that error?
+
+  (1)  import { plants } from './plants.js';
+  (2)  const fs = require('node:fs');

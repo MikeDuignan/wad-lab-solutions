@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Student name: write your name here -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle 3</title>
+  </head>
+  <body>
+    <h1>Puzzle 3</h1>
+    <form action="predict-result.html" method="get">
+      <p>
+        <label for="plant">Plant</label>
+        <input id="plant" name="plant" type="text" value="Fern">
+      </p>
+      <p>
+        <label for="note">Note</label>
+        <input id="note" type="text" value="ignored">
+      </p>
+      <p>
+        <input id="light" name="light" type="checkbox" value="sunny" checked>
+        <label for="light">Sunny spot</label>
+      </p>
+      <p>
+        <input id="water" name="water" type="checkbox" value="weekly">
+        <label for="water">Water weekly</label>
+      </p>
+      <p>
+        <label for="size">Pot size</label>
+        <select id="size" name="size">
+          <option value="small">Small</option>
+          <option value="large" selected>Large</option>
+        </select>
+      </p>
+      <button type="submit">Send</button>
+    </form>
+  </body>
+</html>

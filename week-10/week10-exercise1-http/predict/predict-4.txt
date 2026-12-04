@@ -1,0 +1,13 @@
+Puzzle 4: GET and POST
+--- request A ---
+GET /search?q=sea+holly&size=small HTTP/1.1
+Host: seaview.example
+Accept: text/html
+
+--- request B ---
+POST /enquiry HTTP/1.1
+Host: seaview.example
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 54
+
+fullName=Ann+Murphy&email=ann%40example.com&topic=care

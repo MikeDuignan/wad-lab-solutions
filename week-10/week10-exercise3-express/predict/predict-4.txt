@@ -1,0 +1,14 @@
+Puzzle 4: dependencies
+A project's package.json says:
+
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+
+A. A friend wants to run the project on their own computer. You send them everything except the node_modules folder. What do they type in the project folder before node server.js will work, and why can the folder be left out?
+
+B. The caret in ^5.3.0 allows any later version that still begins with 5. For each version that npm might find on its registry, say whether npm install would accept it:
+
+  5.3.0    5.3.4    5.9.1    6.0.0    4.21.2    5.2.9
+
+C. Which file records the exact version of every installed package, so that another computer installs the same ones? Should you edit it?

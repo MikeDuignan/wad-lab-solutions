@@ -1,0 +1,10 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 2rem;
+  background-color: #f3f8f3;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

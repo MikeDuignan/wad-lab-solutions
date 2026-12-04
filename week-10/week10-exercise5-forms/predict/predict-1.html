@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Student name: write your name here -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle 1</title>
+  </head>
+  <body>
+    <h1>Puzzle 1</h1>
+    <form action="predict-result.html" method="get">
+      <p>
+        <label for="plant">Plant</label>
+        <select id="plant" name="id">
+          <option value="1">Fern</option>
+          <option value="2" selected>Cactus</option>
+          <option value="3">Basil</option>
+        </select>
+      </p>
+      <p>
+        <label for="q">Search</label>
+        <input id="q" name="q" type="text" value="sea holly">
+      </p>
+      <p>
+        <input id="gift" name="gift" type="checkbox" value="yes">
+        <label for="gift">Gift wrap</label>
+      </p>
+      <input type="hidden" name="ref" value="home">
+      <button type="submit">Send</button>
+    </form>
+  </body>
+</html>

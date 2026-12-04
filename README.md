@@ -105,4 +105,20 @@ The HTML pages use Bootstrap 5.3.9 from a CDN and need an internet connection.
 | 3. Components | [Worked pages, predictions and fixes](week-09/week9-exercise3-components) | [Components answers](week-09/week9-exercise3-components/week9-exercise3-the-answers.txt) |
 | 4. Forms, utilities and your own CSS | [Worked pages, predictions and fixes](week-09/week9-exercise4-forms-utilities) | [Forms and utilities answers](week-09/week9-exercise4-forms-utilities/week9-exercise4-the-answers.txt) |
 
+## Week 10
+
+The answers below match all five exercises in the Week 10 Node and Express SCORM package.
+These solutions are programs, not pages to open. They need Node 26 (the LTS release). In a
+folder that has a `package.json`, type `npm install` once (the `node_modules` folder is not
+included), then start the server with `node server.js`. Stop it with Control C. Exercise 1
+has no program: it holds the request and response text files.
+
+| Exercise | Folder | Answer key |
+|---|---|---|
+| 1. How the web works: HTTP | [Worked files, predictions and fixes](week-10/week10-exercise1-http) | [HTTP answers](week-10/week10-exercise1-http/week10-exercise1-the-answers.txt) |
+| 2. Node and running JavaScript outside the browser | [Worked files, predictions and fixes](week-10/week10-exercise2-node-intro) | [Node answers](week-10/week10-exercise2-node-intro/week10-exercise2-the-answers.txt) |
+| 3. A web server with Express | [Worked files, predictions and fixes](week-10/week10-exercise3-express) | [Express answers](week-10/week10-exercise3-express/week10-exercise3-the-answers.txt) |
+| 4. Routes and dynamic pages | [Worked files, predictions and fixes](week-10/week10-exercise4-routes) | [Routes answers](week-10/week10-exercise4-routes/week10-exercise4-the-answers.txt) |
+| 5. Forms on the server: GET and POST | [Worked files, predictions and fixes](week-10/week10-exercise5-forms) | [Forms answers](week-10/week10-exercise5-forms/week10-exercise5-the-answers.txt) |
+
 New weeks are added as they are covered.

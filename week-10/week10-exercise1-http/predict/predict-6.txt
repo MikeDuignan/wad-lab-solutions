@@ -1,0 +1,18 @@
+Puzzle 6: reading a Network tab
+Chrome's Network tab shows these rows after a visitor opens the shop's home page, and then reloads it (the second block). The page uses one stylesheet and two pictures. All five addresses are on the same server.
+
+first visit
+Name              Status   Type
+(the page)        200      document
+styles.css        200      stylesheet
+ferns.jpg         200      jpeg
+cacti.jpg         200      jpeg
+old-offer.html    404      document
+
+after a reload
+Name              Status   Type
+(the page)        304      document
+styles.css        304      stylesheet
+ferns.jpg         304      jpeg
+cacti.jpg         (memory cache)
+old-offer.html    404      document

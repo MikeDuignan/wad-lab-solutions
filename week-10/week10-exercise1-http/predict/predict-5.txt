@@ -1,0 +1,17 @@
+Puzzle 5: the content type decides
+A small test server sends five answers. Each has the Content-Type header shown. What does the browser do with the body?
+
+1   GET /plants               Content-Type: text/html
+    body: <h1>Our plants</h1><p>Ferns, cacti and herbs.</p>
+
+2   GET /styles.css           Content-Type: text/css
+    body: body { background-color: #e5f2e6; }
+
+3   GET /images/ferns.jpg     Content-Type: image/jpeg
+    body: (the bytes of a photo)
+
+4   GET /plants.json          Content-Type: application/json
+    body: [{"id":1,"name":"Fern"},{"id":2,"name":"Cactus"}]
+
+5   GET /plants-list          Content-Type: text/plain
+    body: <h1>Our plants</h1><p>Ferns, cacti and herbs.</p>

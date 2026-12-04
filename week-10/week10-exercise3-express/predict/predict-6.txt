@@ -1,0 +1,10 @@
+Puzzle 6: counting requests
+public/index.html (in the folder you unzipped) shows two pictures and uses one stylesheet. Read it. A visitor types this into Chrome, with the program of puzzle 1 running:
+
+  http://localhost:3000
+
+Chrome's Network tab lists every request it makes. Ignore any request for /favicon.ico, the small tab icon, which Chrome asks for on its own.
+
+A. Write each request the server receives, with the path.
+B. How many is that? How many of them are answered with a file from the public folder?
+C. The visitor then clicks Home (a link to index.html in the same folder). What does the address bar show, and is it the same page that / gave?

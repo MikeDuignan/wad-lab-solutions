@@ -1,0 +1,8 @@
+Puzzle 1: the parts of a web address
+Write the scheme, the host, the port (or "none" and the standard port), the path and the query string for each address.
+
+A   http://localhost:4000/plant?id=7&colour=green
+
+B   https://seaview.example/plants/ferns
+
+C   http://seaview.example:8080/search?q=sea+holly&page=2

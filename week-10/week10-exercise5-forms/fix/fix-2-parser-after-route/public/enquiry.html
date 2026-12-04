@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Student name: write your name here -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Seaview Plants</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem;
+      }
+
+      .was-validated :invalid {
+        border: 2px solid #b02a37;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Contact Seaview Plants</h1>
+    <form action="/enquiry" method="post" class="needs-validation" novalidate>
+      <p>
+        <label for="fullName">Full name</label><br>
+        <input id="fullName" name="fullName" type="text" required>
+      </p>
+      <p>
+        <label for="email">Email</label><br>
+        <input id="email" name="email" type="email" required>
+      </p>
+      <p>
+        <label for="topic">Topic</label><br>
+        <select id="topic" name="topic" required>
+          <option value="">Choose a topic</option>
+          <option value="order">An order</option>
+          <option value="care">Plant care</option>
+        </select>
+      </p>
+      <p>
+        <label for="message">Message</label><br>
+        <textarea id="message" name="message" rows="4" minlength="10" required></textarea>
+      </p>
+      <p>
+        <input id="sendCopy" name="sendCopy" type="checkbox" value="yes">
+        <label for="sendCopy">Send me a copy</label>
+      </p>
+      <button type="submit">Send message</button>
+    </form>
+    <script>
+      const enquiryForm = document.querySelector('.needs-validation');
+      enquiryForm.addEventListener('submit', (event) => {
+        enquiryForm.classList.add('was-validated');
+        if (!enquiryForm.checkValidity()) {
+          event.preventDefault(); // Stay on the page until the form is right.
+          enquiryForm.querySelector(':invalid').focus();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Student name: write your name here -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form sent</title>
+  </head>
+  <body>
+    <h1>The form was sent</h1>
+    <p>Look at the address bar. This page was asked for with a question mark and these pairs: <code id="pairs"></code></p>
+    <script>
+      document.querySelector('#pairs').textContent = window.location.search;
+    </script>
+  </body>
+</html>

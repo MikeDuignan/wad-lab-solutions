@@ -1,0 +1,24 @@
+Week 10, exercise 2: Node and the terminal (answer key)
+
+PART 1: the project (stock.js, plants.js and package.json are in this folder)
+  Step 1: node -v prints a version such as v26.13.1 and npm -v a version such as 11.20.0. Yours may differ if a later version is installed.
+  Step 3: the output of the first version of stock.js is the welcome line, then In stock: Fern, In stock: Cactus and In stock: Basil, one to a line.
+  Step 4: the error is ReferenceError: document is not defined. The line before the message names stock.js and the line number of the document line (the first line of the error, "file:line", comes before the message). The earlier lines were still printed, because Node runs from the top and stops at the first error; the line after the error never runs. Node has no page, so there is no document.
+  Step 5: name is the project name, taken from the folder (seaview-server); version starts at 1.0.0; main is the project's main file, chosen as the only JavaScript file in the folder (stock.js at that point); scripts holds short named commands (a placeholder test); type is commonjs, the older system in which files share code with require, until you change it to module, the standard form in which files share code with import and export.
+  Step 7: with type set to commonjs, the import line fails with SyntaxError: Cannot use import statement outside a module. With type set to module it works again. A newer Node may print a warning line first, which says to set "type": "module" in the nearest package.json: that is the fix.
+  The finished program prints: Welcome to Seaview Plants, then 1: Fern costs 6.50 euro, 2: Cactus costs 4.00 euro, 3: Basil costs 3.25 euro, and 3 plants in stock.
+  The notes: document belongs to the page, and the browser adds it around the JavaScript engine; Node has the same engine but no page. console.log wrote to the Console tab in the browser; in Node it writes to the terminal that started the program. -y accepts the default answer to every question npm init would ask. For import to work, package.json needs "type": "module" (or the file must end in .mjs).
+
+PART 3: PUZZLES. WHAT EACH FILE SHOWS
+  Puzzle 1: Welcome to Seaview Plants / In stock: Fern / In stock: Cactus / In stock: Basil / 3 / [ 'Fern', 'Cactus', 'Basil' ]. The last line is the array as Node displays it, with square brackets, single quotes around the strings and spaces inside the brackets. It is not JSON, which would use double quotes and no spaces.
+  Puzzle 2: Starting, then Shop: Seaview Plants, then the error. The error stops the program on line 6 (the line that uses document); the message is ReferenceError: document is not defined. Finished is not printed.
+  Puzzle 3: { id: 2, name: 'Cactus', price: 4, tags: [ 'dry', 'sunny' ] } / Cactus / Cactus costs 4.00 / {"id":2,"name":"Cactus","price":4,"tags":["dry","sunny"]} / [object Object]. Only the fourth line is JSON (double quotes, no spaces). The first line is how Node shows an object. The last is what a template literal makes of an object: [object Object], because the object is turned into text and has no useful text form.
+  Puzzle 4: prices loaded / main starts / 10.5. The import is carried out first, so the imported file's own console.log runs before the first line of predict-4.js. 6.5 plus 4 is 10.5.
+  Puzzle 5: A. name seaview-server (taken from the folder), version 1.0.0, main stock.js (the only JavaScript file), type commonjs. B. Line 1 works: the project is in module mode. Line 2 stops with ReferenceError: require is not defined in ES module scope, you can use import instead. require belongs to the older system.
+  Puzzle 6: BASIL, then the error on line 5: TypeError: Cannot read properties of undefined (reading 'toUpperCase'). Done does not appear. An array of three has places 0, 1 and 2; plants[3] gives undefined, and undefined has no toUpperCase.
+
+PART 4: THE FOUR TICKETS
+  1. fix-1-commonjs: package.json says "type": "commonjs", so Node reads stock.js as the older kind of file and cannot use import. The message is SyntaxError: Cannot use import statement outside a module. Change type to module.
+  2. fix-2-console-capital: Console.log has a capital C. JavaScript is case sensitive, and the name Console does not exist: ReferenceError: Console is not defined. Write console.log.
+  3. fix-3-document: the line document.querySelector('h1')... belongs to a page. Node has none: ReferenceError: document is not defined, after the welcome line. Delete the line (or use console.log instead).
+  4. fix-4-export-name: plants.js exports a name plant but stock.js imports plants. The message is SyntaxError: The requested module './plants.js' does not provide an export named 'plants'. Make the names match: export const plants.

@@ -1,0 +1,40 @@
+Week 10, exercise 5: Forms on the server (answer key)
+
+PART 1: seaview-server (server.js and public/ are in this folder)
+  Step 1: the address bar reads localhost:3000/plant?id=2. The browser built it from the form: the action, a question mark, then the select's name and the chosen value. The terminal shows GET /plant?id=2 (and maybe GET /favicon.ico, Chrome asking for the tab icon). The pairs are in req.query, here { id: '2' }: the value is text.
+  Step 2: /plant?id=7 gives the Plant not found page with status 404. The check in the /plant route (find, then if the plant is undefined, answer 404 and return) makes it safe.
+  Step 4: the empty form is stopped by the browser: red boxes and the cursor in the first field, nothing sent. With a correct form, the address bar shows localhost:3000/enquiry (post keeps the pairs out of the address), the page shows Page not found with status 404, and the terminal shows POST /enquiry. No route answers a POST, so the catch-all did. A form with no action is sent back to its own address (/enquiry.html), where nothing reads it, so action is needed.
+  Step 5: after app.post is added, the reply is Message received. and the terminal shows undefined: the pairs arrived as text in the body, but Express reads a body only when told how.
+  Step 6: after express.urlencoded the terminal shows an object (see below) whose keys are the names of the controls and whose values are what was typed or chosen, decoded: plus signs are spaces again and the at sign is back. With the copy box not ticked, sendCopy is not in the object at all: an unticked box sends nothing.
+  Step 8: the request method is POST. The Payload tab shows the form data, the same pairs that the terminal printed. POST keeps the pairs out of the address and the history but not out of sight: only HTTPS scrambles them on the way.
+  Step 9: the browser sends the form, because the email box is no longer required, and required counts spaces as a value so the name was accepted by the browser. The server answers with status 400 and lists both problems: Enter your name. and Enter an email address, such as ann@example.com. The server must check again because a visitor can switch the browser's checks off, or send a request without the page at all.
+  The notes: GET puts the pairs in the query string, after a question mark in the address, and Express reads them as req.query; POST puts them in the body, and Express reads them as req.body. The parser must come before any route that reads req.body, because requests pass through the lines in order. An allow list is a list of values that are accepted: anything not on it is refused (the topic is checked against the two values the form offers). Text from a visitor must never go into a page unchanged: it could contain markup or a script (cross site scripting), so the replies use fixed messages.
+
+PART 3: PUZZLES. WHAT EACH PAGE OR PROGRAM DOES
+  Puzzle 1: ?id=2&q=sea+holly&ref=home. The checkbox gift is not in it, because an unticked checkbox sends nothing. The hidden field is in, because hidden fields are sent although the visitor cannot see them.
+  Puzzle 2: for body A the terminal shows the object below, and the browser shows Message received. For body B it shows the second object: no sendCopy key (the box was not ticked) and an empty message (the pair is there with nothing after the equals sign). req.body.sendCopy is undefined for B.
+  Terminal output for body A:
+{
+  fullName: 'Ann Murphy',
+  email: 'ann@example.com',
+  topic: 'care',
+  message: 'Is it safe?',
+  sendCopy: 'yes'
+}
+  Terminal output for body B:
+{
+  fullName: 'Ann Murphy',
+  email: 'ann@example.com',
+  topic: 'care',
+  message: ''
+}
+  Puzzle 3: ?plant=Fern&light=sunny&size=large. The note box is missing because it has no name. The water checkbox is missing because it is not ticked. The sunny checkbox is in because it is ticked and has a name and a value; the select sends the selected option's value.
+  Puzzle 4: A: 200, the Thank you page. B: 400, one message, Enter your name. (three spaces are empty after trim). C: 400, one message, the email message (ann.example.com has a dot but no at sign). D: 400, one message, Choose a topic. (delivery is not on the allow list). E: 400, one message, the message is shorter than ten characters. F: 400 with four messages: with only sendCopy sent, the name, email, topic and message are all empty or missing.
+  Puzzle 5: the terminal shows undefined (from console.log(req.body)), because the parser comes after the route and has not yet read the body, and then the program stops with TypeError: Cannot read properties of undefined (reading 'fullName'). The visitor gets an error page with status 500 (Express's development page, with the same message). Moving the app.use(express.urlencoded(...)) line above the route fixes it.
+  Puzzle 6: A: 200 (the POST route, the Thank you page). B: 404, the catch-all answers, because there is a POST route for /enquiry but none for GET. C: 404, the catch-all: /plants has a GET route only. D: 200, the /plant route. E: 404, the catch-all. F: 200, express.static, which sends public/enquiry.html.
+
+PART 4: THE FOUR TICKETS
+  1. fix-1-no-action: the form has method post but no action, so the browser sends it to the address it is on, /enquiry.html. POST /enquiry.html is in the terminal. Nothing answers a POST there (express.static only answers GET and HEAD) so the catch-all gives 404. Add action="/enquiry".
+  2. fix-2-parser-after-route: app.use(express.urlencoded(...)) comes after the /enquiry route. Requests pass through in the order written, so when the route runs the body has not been read: req.body is undefined, and reading req.body.fullName is a TypeError, which gives status 500. Move the parser above the routes.
+  3. fix-3-missing-name: the select in enquiry.html has an id but no name attribute. A control with no name sends nothing, so the server never receives topic, and its allow list refuses it. Add name="topic". The terminal's object lacks the key topic.
+  4. fix-4-wrong-case: the server reads req.body.fullname, with a small n, but the form's field is fullName with a capital N. Property names are case sensitive, so the server finds nothing and treats the name as empty. Write req.body.fullName.

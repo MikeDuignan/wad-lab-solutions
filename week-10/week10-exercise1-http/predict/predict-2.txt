@@ -1,0 +1,9 @@
+Puzzle 2: what is the status code?
+A browser (client) talks to the web server of a plant shop. For each situation, write the status code the server sends, the family it belongs to, and whether the fault is in the request or in the server's program. One situation has no status code at all: say which.
+
+a   The visitor mistypes the address and asks for /plants/orchids. No such page exists.
+b   The server's program has a bug and fails while it builds the page for /plant?id=3.
+c   The browser asks "has this page changed since the copy you sent me last Monday?" and it has not.
+d   A contact form arrives at the server with the email field missing, and the server refuses it.
+e   The browser asks for /plants and the server sends the page.
+f   The visitor goes to localhost:3000 but the program that was listening there has been stopped.

@@ -1,0 +1,5 @@
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 53
+
+<h1>Welcome</h1><p>Healthy plants and small pots.</p>

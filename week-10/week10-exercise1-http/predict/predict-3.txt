@@ -1,0 +1,14 @@
+Puzzle 3: reading a request and its response
+--- request ---
+GET /plant?id=2 HTTP/1.1
+Host: seaview.example
+User-Agent: ExampleBrowser/1.0
+Accept: text/html
+
+--- response ---
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 46
+Last-Modified: Mon, 23 Nov 2026 10:00:00 GMT
+
+<h1>Cactus</h1><p>Needs very little water.</p>

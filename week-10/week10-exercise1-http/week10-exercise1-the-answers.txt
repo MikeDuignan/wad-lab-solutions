@@ -1,0 +1,40 @@
+Week 10, exercise 1: How the web works (answer key)
+
+PART 1: example.com in the Network tab
+  Row 1 is the page itself: status 200, type document, asked for because you typed the address. Row 2 is a script (named something like s.js or a short script file), status 200, type script, asked for because the HTML names it. The page and the script are separate requests.
+  Step 2: method GET; content type text/html (with charset=UTF-8); the remote address is an IP address followed by :443, because the site is served over HTTPS. A last-modified date is among the response headers.
+  Step 3: a plain reload usually gives 304 (Not Modified) for the first row: Chrome sends the request header If-Modified-Since, with the date from Last-Modified, and the server answers with no body. The script row may also say 304, or show "memory cache" in its size column, when Chrome used its own copy without sending a request.
+  Step 4: a hard reload ignores the saved copy: the status is 200 again.
+  Step 5: the missing page looks like the home page, but the row is red with status 404. The site sends the same page with a 404 code, and the code is what programs check.
+  The notes: a client asks and a server answers; HTTP keeps no memory between requests, so a site that keeps someone logged in has the browser store a cookie and send it with every request; 304 means not modified.
+
+PART 2: the two files (request.txt and response.txt are in this folder)
+  request.txt: the request line is GET /plant?id=2 HTTP/1.1, then Host: seaview.example, then Accept: text/html. There is no body. Nothing after the last header is needed (a real request ends with a blank line).
+  response.txt: HTTP/1.1 200 OK, Content-Type: text/html; charset=utf-8, Content-Length: 46, a blank line, then the body. The body <h1>Cactus</h1><p>Needs very little water.</p> is 46 characters long, so Content-Length is 46. (If you count a different number, count again: every tag, every space and every full stop counts. A blank line at the very end of the file is not part of the body.)
+
+PART 3: PUZZLES
+  Puzzle 1.
+    A: scheme http; host localhost; port 4000; path /plant; query id=7 and colour=green.
+    B: scheme https; host seaview.example; no port written, so the standard one, 443; path /plants/ferns; no query string.
+    C: scheme http; host seaview.example; port 8080; path /search; query q=sea holly (the plus sign is a space) and page=2.
+  Puzzle 2.
+    a: 404, Not Found: the 400 family, a fault in the request (the address is wrong).
+    b: 500, Internal Server Error: the 500 family, a fault in the server's program.
+    c: 304, Not Modified: the 300 family; the browser uses its own copy. No fault.
+    d: 400, Bad Request: the 400 family, a fault in the request (a field is missing). The server works.
+    e: 200, OK: the 200 family, success.
+    f: no status code at all. Nothing is listening, so nothing answers: Chrome shows "This site can't be reached" and the Network tab shows no status. A 404 is an answer from a server; this is no answer.
+  Puzzle 3.
+    Method GET, path /plant, query string id=2. The Host header names the site (seaview.example), because one server can hold many sites. The status line is HTTP/1.1 200 OK, so the code is 200 and the phrase is OK. Content-Length: 46 counts the bytes in the body. The Content-Type says text/html, so the browser builds a page from the body. Last-Modified says when the content last changed, which is what the browser uses later to ask whether it has changed.
+  Puzzle 4.
+    Request A (GET) puts q=sea holly and size=small in the address, so they show in the address bar and history and the address can be bookmarked or shared. Request B (POST) keeps the values in the body, out of the address. The email, decoded, is ann@example.com (%40 is the at sign and the plus in the name is a space). B has Content-Length because it has a body of 54 bytes; A has no body. Only HTTPS hides the values on the way: POST keeps them out of the address, not out of sight.
+  Puzzle 5.
+    1: a page with a heading and a paragraph. 2: a stylesheet: if a page links it, the styles are applied; opened on its own it is shown as text. 3: a picture. 4: JSON is data: Chrome shows the text (a program such as a script would read it). 5: the body is the same HTML as in 1, but labelled text/plain, so the browser shows the tags themselves as text. The browser trusts the label, not the file name.
+  Puzzle 6.
+    The first visit made five requests: the page, the stylesheet and two pictures, all answered 200, and old-offer.html, answered 404. On the reload the server sent a body for none of the first four (304 means no body, and the memory-cache row was not sent at all), and the 404 row is a fresh answer with a body, so the server sent one body in all. The failed request is old-offer.html: 404 is in the 400 family, a fault in the request (the page asks for a file that is not there, for example an old link). The server never saw the request for cacti.jpg on the reload: Chrome judged its saved copy recent enough to use without asking.
+
+PART 4: THE FOUR TICKETS
+  1. fix-1-no-host.txt: the Host header is missing. HTTP/1.1 requires it, because one server can hold many sites and the Host line says which one the request is for. A real server answers 400 Bad Request. Add Host: seaview.example.
+  2. fix-2-no-blank-line.txt: there is no blank line between the headers and the body, so the server reads the line fullName=Ann+Murphy&topic=care as one more header (it has no colon) and answers 400. Add the empty line. A blank line ends the headers.
+  3. fix-3-wrong-type.txt: the Content-Type says text/plain, so the browser shows the HTML tags as text. Change it to text/html; charset=utf-8.
+  4. fix-4-wrong-status.txt: the status line says 200 OK, but the page is a not-found page. Change it to 404 Not Found. A page that says "not found" and sends 200 tells the browser, programs and search engines that the page exists.
