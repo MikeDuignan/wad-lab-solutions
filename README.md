@@ -123,13 +123,13 @@ has no program: it holds the request and response text files.
 
 ## Week 11
 
-Both exercises use the same [Seaview Plants project](week-11/seaview-plants-solution).
+Both exercises use the same [Seaview Plants project](week-11).
 
 | Exercise | Solution |
 |---|---|
-| 1. Read and extend the stock | [SQL statements](week-11/seaview-plants-solution/exercise-1.sql) |
-| 2. Show the stock and open one plant | [Express server](week-11/seaview-plants-solution/server.js) and [EJS templates](week-11/seaview-plants-solution/views) |
+| 1. Read and extend the stock | [SQL statements](week-11/exercise-1.sql) |
+| 2. Show the stock and open one plant | [Express server](week-11/server.js) and [EJS templates](week-11/views) |
 
-See the [Week 11 answer key](week-11/seaview-plants-solution/ANSWER-KEY.txt) for expected results and setup instructions.
+See the [Week 11 answer key](week-11/ANSWER-KEY.txt) for expected results and setup instructions.
 
 New weeks are added as they are covered.
