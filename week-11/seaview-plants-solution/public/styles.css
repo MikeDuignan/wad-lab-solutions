@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #233528; background: #f5f7f1; font: 1.05rem/1.6 system-ui, sans-serif; }
+main { max-width: 38rem; margin: 8vh auto; padding: 2rem; background: white; border: 1px solid #d5dfd1; border-radius: 0.6rem; }
+h1 { margin: 0 0 1rem; line-height: 1.2; }
+p { margin: 0 0 1rem; }
+ul { padding-left: 1.5rem; }
+li { margin-bottom: 0.5rem; }
+li span { margin-left: 0.75rem; }
+a { color: #245c3e; }

@@ -1,7 +1,7 @@
 # Web Application Development: lab solutions
 
 This repository holds the solutions to the weekly lab exercises, one folder per
-week. Each solution is plain HTML that opens in any browser.
+week. The earlier solutions open in a browser. The Node and MySQL labs have setup steps in their answer keys.
 
 ## How to use them
 
@@ -120,5 +120,16 @@ has no program: it holds the request and response text files.
 | 3. A web server with Express | [Worked files, predictions and fixes](week-10/week10-exercise3-express) | [Express answers](week-10/week10-exercise3-express/week10-exercise3-the-answers.txt) |
 | 4. Routes and dynamic pages | [Worked files, predictions and fixes](week-10/week10-exercise4-routes) | [Routes answers](week-10/week10-exercise4-routes/week10-exercise4-the-answers.txt) |
 | 5. Forms on the server: GET and POST | [Worked files, predictions and fixes](week-10/week10-exercise5-forms) | [Forms answers](week-10/week10-exercise5-forms/week10-exercise5-the-answers.txt) |
+
+## Week 11
+
+Both exercises use the same [Seaview Plants project](week-11/seaview-plants-solution).
+
+| Exercise | Solution |
+|---|---|
+| 1. Read and extend the stock | [SQL statements](week-11/seaview-plants-solution/exercise-1.sql) |
+| 2. Show the stock and open one plant | [Express server](week-11/seaview-plants-solution/server.js) and [EJS templates](week-11/seaview-plants-solution/views) |
+
+See the [Week 11 answer key](week-11/seaview-plants-solution/ANSWER-KEY.txt) for expected results and setup instructions.
 
 New weeks are added as they are covered.

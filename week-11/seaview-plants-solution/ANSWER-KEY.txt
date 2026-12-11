@@ -1,0 +1,13 @@
+Week 11 lab | Answer key
+
+Exercise 1. Read and extend the stock
+On a fresh setup, the grid shows Basil 3.25, Cactus 4.00 and Fern 6.50; id is the primary key and identifies the row even if its price changes. See exercise-1.sql for the insert and the filtered query. Mint receives an ID when inserted; learners should use the ID they actually see. The filtered grid contains Mint 2.75 and Basil 3.25, in that order. Cactus is exactly 4.00 and the strict less-than condition excludes it. The SELECT reads the table, so all four rows still exist after the query. Accept equivalent SQL returning the specified columns, rows and order.
+
+Exercise 2. Trace one plant from the table to the page
+A. In server.js pass { plants: rows } to res.render. MySQL returns the result asynchronously. The callback has access to the rows once the query finishes. Giving the view an empty array produces the initial empty list even while the database holds four records.
+B. In views/plants.ejs use <%= plant.name %> as the link text. The template runs on the server, once through the loop for each row, and escapes the name when writing it into the HTML. The provided href uses plant.id.
+C. In server.js pass [req.query.id] as the values array for WHERE id = ?. The URL query string supplies an ID as text. The driver treats it as one SQL value. A primary-key lookup can return zero or one matching rows. The route checks for an empty result before using rows[0].
+Checks. GET /plants shows Basil, Cactus, Fern and Mint in alphabetical order with their prices. Clicking Mint opens /plant?id=<Mint's generated ID>. The heading is Mint and the price is €2.75, HTTP 200. GET /plant?id=0 returns HTTP 404 with "Plant not found." The lookup completed normally and returned no matching row. A database failure follows the separate HTTP 500 branch.
+
+Running this worked project
+Extract the folder. Run setup.sql in Workbench on your practice database server. Use exercise-1.sql to add Mint once and read the filtered rows. From the folder containing package.json, copy .env.example to .env, enter your own local MySQL credentials, then run npm install and npm start. Open the local address printed in the terminal. Ctrl+C stops the server.

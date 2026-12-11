@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant stock | Seaview Plants</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <p>Seaview Plants</p>
+    <h1>Plant stock</h1>
+    <% if (plants.length === 0) { %>
+      <p>No plants to display.</p>
+    <% } %>
+    <ul>
+      <% for (const plant of plants) { %>
+        <li>
+          <a href="/plant?id=<%= plant.id %>"><%= plant.name %></a>
+          <span>€<%= plant.price %></span>
+        </li>
+      <% } %>
+    </ul>
+  </main>
+</body>
+</html>
